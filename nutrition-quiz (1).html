@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1628;--teal:#0e7490;--teal-light:#22d3ee;--red:#ef4444;--green:#10b981}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);min-height:100vh;overflow-x:hidden;padding-bottom:80px}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18;animation:drift 12s ease-in-out infinite alternate}
+.orb1{width:500px;height:500px;background:#0e7490;top:-100px;left:-100px}
+.orb2{width:400px;height:400px;background:#0f766e;top:40%;right:-80px;animation-delay:3s}
+.orb3{width:300px;height:300px;background:#1d4ed8;bottom:10%;left:20%;animation-delay:6s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,40px) scale(1.08)}}
+.sticky{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,22,40,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,116,144,.3);padding:10px 20px}
+.sticky-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{padding:5px 14px;border-radius:20px;font-size:.8em;font-weight:600;white-space:nowrap}
+.pill-q{background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.2)}
+.pill-c{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid #10b981}
+.pill-w{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid #ef4444}
+.pill-p{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid #f59e0b}
+.pill-t{background:rgba(34,211,238,.12);color:#67e8f9;border:1px solid rgba(34,211,238,.4);font-variant-numeric:tabular-nums}
+.hbtns{margin-inline-start:auto;display:flex;gap:6px}
+.hbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0;border-radius:20px;padding:5px 14px;font-size:.8em;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.hbtn:hover{background:rgba(255,255,255,.18)}
+.prog-wrap{flex-basis:100%;background:rgba(255,255,255,.1);border-radius:8px;height:5px;overflow:hidden}
+.prog-fill{background:linear-gradient(90deg,var(--teal),var(--teal-light));height:100%;border-radius:8px;transition:width .5s}
+#startScreen{position:relative;z-index:1;max-width:700px;margin:60px auto 0;padding:20px}
+.start-card{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(14,116,144,.4);border-radius:24px;padding:44px 40px;box-shadow:0 40px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+.cross-icon{font-size:3.5em;display:block;text-align:center;margin-bottom:14px;animation:pulse-icon 3s ease-in-out infinite}
+@keyframes pulse-icon{0%,100%{transform:scale(1);filter:drop-shadow(0 0 15px rgba(34,211,238,.4))}50%{transform:scale(1.06);filter:drop-shadow(0 0 30px rgba(34,211,238,.8))}}
+.start-card h1{font-family:'Playfair Display',serif;font-size:2.2em;font-weight:900;color:#fff;text-align:center;margin-bottom:6px}
+.subtitle{text-align:center;color:var(--teal-light);font-size:.95em;margin-bottom:4px;opacity:.85}
+.by-line{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 28px}
+.by-line::before,.by-line::after{content:"";flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.7))}
+.by-line::after{background:linear-gradient(270deg,transparent,rgba(34,211,238,.7))}
+.by-line .by{color:#94a3b8;font-size:.85em;font-weight:500;letter-spacing:.25em;text-transform:uppercase}
+.by-line .name{font-family:'Playfair Display',serif;font-size:1.9em;font-weight:900;letter-spacing:.03em;background:linear-gradient(135deg,#fff 0%,#22d3ee 60%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px rgba(34,211,238,.45))}
+.section-label{color:#94a3b8;font-size:.8em;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filter-btn{padding:7px 16px;border-radius:20px;cursor:pointer;font-size:.85em;font-weight:500;transition:all .2s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#94a3b8;font-family:'DM Sans',sans-serif}
+.filter-btn:hover{border-color:var(--teal-light);color:var(--teal-light);background:rgba(34,211,238,.08)}
+.filter-btn.active{background:linear-gradient(135deg,rgba(14,116,144,.5),rgba(34,211,238,.2));border-color:var(--teal-light);color:var(--teal-light);box-shadow:0 0 14px rgba(34,211,238,.2)}
+.toggles{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.tg{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);cursor:pointer;color:#cbd5e1;font-size:.92em;transition:border-color .2s,background .2s}
+.tg:hover{border-color:rgba(34,211,238,.5)}
+.tg strong{display:block;color:#fff;font-weight:600}
+.tg small{color:#94a3b8;font-size:.85em}
+.tg input{position:absolute;opacity:0;pointer-events:none}
+.tg .sw{width:46px;height:26px;border-radius:13px;background:rgba(255,255,255,.18);position:relative;flex-shrink:0;transition:background .2s}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg input:checked+.sw{background:linear-gradient(135deg,var(--teal),var(--teal-light))}
+.tg input:checked+.sw::after{transform:translateX(20px)}
+.tg input:focus-visible+.sw{outline:3px solid var(--teal-light);outline-offset:2px}
+.tg:has(input:checked){border-color:var(--teal-light);background:rgba(34,211,238,.08)}
+.start-info{color:#64748b;font-size:.9em;text-align:center;margin-bottom:22px}
+.start-info span{color:var(--teal-light);font-weight:700}
+.resume-box{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid #f59e0b;color:#fde68a;font-size:.9em;margin-bottom:22px}
+.resume-box button{padding:7px 16px;border-radius:20px;border:0;cursor:pointer;font-weight:700;font-family:'DM Sans',sans-serif}
+.resume-box .go{background:#f59e0b;color:#1c1203}
+.resume-box .no{background:rgba(255,255,255,.12);color:#fde68a;margin-inline-start:6px}
+.btn-start{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .25s;box-shadow:0 8px 30px rgba(14,116,144,.5)}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(14,116,144,.6)}
+#quizWrapper{display:none;padding-top:95px;position:relative;z-index:1}
+.sec-hdr{max-width:860px;margin:30px auto 4px;padding:0 18px;display:flex;align-items:center;gap:14px;scroll-margin-top:calc(var(--sh,110px) + 4px)}
+.sec-hdr .line{flex:1;height:1px;background:linear-gradient(90deg,rgba(14,116,144,.5),transparent)}
+.sec-hdr .line.r{background:linear-gradient(270deg,rgba(14,116,144,.5),transparent)}
+.sec-hdr .lbl{color:var(--teal-light);font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;background:rgba(14,116,144,.2);border:1px solid rgba(14,116,144,.4);padding:4px 14px;border-radius:20px}
+.q-card{max-width:860px;margin:16px auto;padding:26px 30px;background:rgba(255,255,255,.97);border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,.3);border-left:5px solid rgba(14,116,144,.3);transition:border-color .35s;animation:slideIn .3s ease both;scroll-margin-top:calc(var(--sh,110px) + 8px)}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-card.answered-correct{border-left-color:var(--green)}
+.q-card.answered-wrong{border-left-color:var(--red)}
+.q-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.q-num{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;min-width:36px;height:36px;padding:0 10px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;flex-shrink:0}
+.cat-tag{background:linear-gradient(135deg,#0e7490,#0891b2);color:#fff;padding:3px 12px;border-radius:20px;font-size:.72em;font-weight:600}
+.q-fig{border-left:4px solid var(--teal);background:#ecfeff;color:#155e75;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:14px;font-size:.9em;line-height:1.6;white-space:pre-line}
+.q-fig b{display:block;font-size:.8em;margin-bottom:2px}
+.q-text{font-size:1.05em;font-weight:600;color:#0f172a;line-height:1.6;margin-bottom:16px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{padding:12px 18px;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;font-size:.95em;text-align:left;background:#fff;color:#334155;transition:all .18s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:10px}
+.opt::before{content:attr(data-letter);width:28px;height:28px;border-radius:50%;background:#f1f5f9;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:700;color:#64748b;flex-shrink:0;transition:all .18s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#f0fdfa;transform:translateX(5px)}
+.opt:hover:not(:disabled)::before{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.correct{border-color:var(--green);background:#f0fdf4;color:#065f46;font-weight:600}
+.opt.correct::before{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:#fef2f2;color:#7f1d1d}
+.opt.wrong::before{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.opt .otxt{flex:1;display:block}
+.q-feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:.88em;line-height:1.7;display:none;direction:rtl;text-align:right}
+.q-feedback.correct{background:#f0fdf4;border-left:4px solid var(--green);color:#065f46}
+.q-feedback.wrong{background:#fef2f2;border-left:4px solid var(--red);color:#7f1d1d}
+.tabsrow{flex-basis:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabsrow::-webkit-scrollbar{display:none}
+.stab{padding:4px 12px;border-radius:16px;font-size:.75em;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#94a3b8;cursor:pointer;font-family:'DM Sans',sans-serif}
+.stab.active{background:rgba(34,211,238,.18);border-color:var(--teal-light);color:var(--teal-light)}
+.stab.warn{border-color:rgba(245,158,11,.5);color:#fcd34d}
+.submit-wrap{max-width:860px;margin:26px auto;text-align:center;padding:0 20px}
+.btn-submit{padding:16px 70px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;font-size:1.1em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;box-shadow:0 8px 30px rgba(14,116,144,.5)}
+.btn-submit:hover{transform:translateY(-3px)}
+.btn-submit.locked{opacity:.55}
+.submit-hint{color:#94a3b8;font-size:.85em;margin-top:10px}
+.un-panel{max-width:860px;margin:26px auto 0;padding:18px 20px;border-radius:18px;background:rgba(245,158,11,.1);border:1px solid #f59e0b;color:#fde68a;text-align:right}
+.un-panel.flash{animation:flash .6s 2}
+@keyframes flash{50%{background:rgba(245,158,11,.38)}}
+.un-title{font-weight:600;margin-bottom:6px}
+.un-grp{font-size:.8em;color:#fbbf24;font-weight:700;margin:12px 0 6px}
+.un-chips{display:flex;flex-wrap:wrap;gap:8px}
+.un-chip{padding:5px 12px;border-radius:14px;border:1px solid #f59e0b;background:rgba(245,158,11,.15);color:#fde68a;font-size:.85em;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.un-chip:hover{background:#f59e0b;color:#1c1203}
+#mapOv{position:fixed;inset:0;background:rgba(5,10,25,.75);z-index:1200;display:none;align-items:flex-end;justify-content:center}
+#mapSheet{background:#0f1f3a;border:1px solid rgba(14,116,144,.5);border-radius:20px 20px 0 0;width:100%;max-width:860px;max-height:80vh;overflow:auto;padding:20px;color:#e2e8f0}
+.mhead{display:flex;justify-content:space-between;align-items:center;font-size:1.05em}
+.mleg{display:flex;gap:14px;font-size:.8em;color:#94a3b8;margin:8px 0}
+.mgrp{color:var(--teal-light);font-size:.8em;font-weight:700;margin:14px 0 8px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.mcell{height:42px;border-radius:10px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#cbd5e1;font-weight:700;cursor:pointer;font-family:inherit}
+.mcell.ok{background:rgba(16,185,129,.25);border-color:#10b981;color:#6ee7b7}
+.mcell.no{background:rgba(239,68,68,.25);border-color:#ef4444;color:#fca5a5}
+#resultsBox{max-width:860px;margin:24px auto;padding:40px;background:rgba(255,255,255,.97);border-radius:24px;text-align:center;display:none;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#resultsBox h2{font-family:'Playfair Display',serif;color:var(--navy);font-size:2em;margin-bottom:8px}
+.score-ring{width:160px;height:160px;margin:20px auto;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#e2e8f0;stroke-width:12}
+.ring-fg{fill:none;stroke:url(#rg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1)}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-center .big{font-size:2.4em;font-weight:900;color:var(--navy);font-family:'Playfair Display',serif}
+.score-center .small{font-size:.8em;color:#64748b}
+.result-msg{font-size:1.05em;color:#475569;margin:10px 0 24px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{border-radius:16px;padding:16px 6px}
+.stat-card.c{background:#f0fdf4;border:2px solid #10b981}
+.stat-card.w{background:#fef2f2;border:2px solid #ef4444}
+.stat-card.p{background:#fffbeb;border:2px solid #f59e0b}
+.stat-card.t{background:#ecfeff;border:2px solid #22d3ee}
+.stat-card .num{font-size:1.8em;font-weight:900;font-family:'Playfair Display',serif}
+.stat-card.c .num{color:#10b981}.stat-card.w .num{color:#ef4444}.stat-card.p .num{color:#f59e0b}.stat-card.t .num{color:#0891b2}
+.stat-card .lbl{font-size:.8em;color:#64748b;margin-top:4px}
+.btn-re,.btn-home,.btn-wrong{width:100%;padding:14px;border:none;border-radius:14px;font-size:1.05em;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:10px;transition:all .2s}
+.btn-re{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff}
+.btn-wrong{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff}
+.btn-home{background:#f1f5f9;color:#475569}
+.btn-re:hover,.btn-wrong:hover{transform:translateY(-2px)}.btn-home:hover{background:#e2e8f0}
+.review-section{text-align:left;margin-top:24px}
+.review-section h3{color:var(--navy);font-size:1.1em;margin-bottom:14px;font-family:'Playfair Display',serif}
+.rev-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.rf{padding:6px 14px;border-radius:16px;border:1px solid #cbd5e1;background:#fff;color:#475569;font-weight:600;font-size:.85em;cursor:pointer;font-family:'DM Sans',sans-serif}
+.rf.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.rev-item{padding:14px 16px;border-radius:12px;margin-bottom:10px;font-size:.88em;line-height:1.6;white-space:pre-line}
+.rev-item.wrong{background:#fef2f2;border-left:4px solid var(--red)}
+.rev-item.right{background:#f0fdf4;border-left:4px solid var(--green)}
+.rev-item .rt{font-weight:700;margin-bottom:5px;color:#1e293b}
+.rev-item .exp{color:#64748b;font-size:.9em;margin-top:5px;direction:rtl;text-align:right}
+.rev-item .yours{color:#b91c1c;font-weight:600}
+.rev-item .right-ans{color:#047857;font-weight:600}
+.rev-empty{color:#64748b;text-align:center;padding:14px}
+button:focus-visible{outline:3px solid var(--teal-light);outline-offset:2px}
+@media(max-width:600px){.start-card{padding:28px 20px}.start-card h1{font-size:1.7em}.q-card{padding:18px 14px;margin:12px 10px}#resultsBox{padding:24px 16px}.stats-grid{grid-template-columns:repeat(2,1fr)}.sticky{padding:8px 12px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+<div class="sticky" id="stickyBar" style="display:none"><div class="sticky-inner">
+<div class="pill pill-q" id="sNum">0/0</div><div class="pill pill-c" id="sC">✅ 0</div><div class="pill pill-w" id="sW">❌ 0</div><div class="pill pill-p" id="sP">📊 0%</div><div class="pill pill-t" id="sT">⏱ 0:00</div>
+<div class="hbtns"><button class="hbtn" onclick="openMap()" aria-label="خريطة الأسئلة">🗺</button><button class="hbtn" onclick="goHome()" aria-label="الرئيسية">🏠</button></div>
+<div class="tabsrow" id="tabsRow"></div><div class="prog-wrap"><div class="prog-fill" id="sFill" style="width:0%"></div></div></div></div>
+<div id="startScreen"><div class="start-card">
+<span class="cross-icon">🥗</span><h1>Nutrition</h1>
+<p class="subtitle">Nutrients · Vitamins · BMI · Diet Therapy · Fever · Liver Disease</p>
+<p class="by-line"><span class="by">By</span><span class="name">Heba Zaki</span></p>
+<div id="resumeBox"></div>
+<p class="section-label">اختر القسم</p><div class="filter-group" id="catGroup"></div>
+<p class="section-label">خيارات الاختبار</p>
+<div class="toggles">
+<label class="tg"><span><strong>🔀 لخبطة ترتيب الأسئلة</strong><small>Shuffle questions (داخل كل قسم)</small></span><input type="checkbox" id="shQ"><span class="sw"></span></label>
+<label class="tg"><span><strong>🔁 لخبطة الاختيارات</strong><small>Shuffle answer choices</small></span><input type="checkbox" id="shO"><span class="sw"></span></label>
+</div>
+<p class="start-info">عدد الأسئلة: <span id="qCount">0</span></p>
+<button class="btn-start" onclick="startQuiz()">ابدأ الاختبار ▶</button></div></div>
+<div id="mapOv"><div id="mapSheet"></div></div>
+<div id="quizWrapper"><div id="cardsContainer"></div>
+<div class="submit-wrap" id="submitWrap"><div class="un-panel" id="unPanel" style="display:none"></div>
+<button class="btn-submit" id="submitBtn" onclick="showResults()" style="margin-top:22px">عرض النتيجة 🏁</button></div>
+<div id="resultsBox"></div></div>
+<script>
+const ALL=[
+{"cat": "essay", "n": 1, "q": "Explain The basic classes of nutrients ?", "opts": [], "c": 0, "exp": "أقسام العناصر الغذائية الأساسية: Carbohydrates، والدهون (اسمها الأدق Lipids)، والـ Protein، والـ Vitamins، والـ Minerals، والماء. الـ Carbohydrates والدهون والبروتينات هي Macronutrients، أما الـ Vitamins والـ Minerals فهي Micronutrients.", "a": "• Carbohydrates\n• fats (properly called lipids)\n• protein\n• vitamins\n• minerals\n• water.\nCarbohydrates, fats, and proteins, are macronutrients, while vitamins and minerals are micronutrients"},
+{"cat": "essay", "n": 2, "q": "Define the following terms:", "opts": [], "c": 0, "exp": "Nutrition: عملية هضم وامتصاص الطعام واستخدام الجسم له في النمو وتعويض الخلايا. Food: أي مادة سائلة أو شبه صلبة أو صلبة تحتوي على عناصر غذائية وطاقة وتغذي الجسم عند تناولها. Basal metabolism: أقل طاقة يحتاجها الجسم للوظائف الحيوية وهو في راحة ومستيقظ. Diet: الأكل والمشروبات التي تتناولها عادة.", "a": "❖ Nutrition : The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.\n❖ Food : anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body.\n❖ Basal metabolism The minimum energy needed by the body for vital functions when at rest and awake.\n❖ Diet : The food and beverages you normally eat and drink."},
+{"cat": "essay", "n": 3, "q": "Discuss the importance of Nutrition for human health?", "opts": [], "c": 0, "exp": "التغذية الجيدة والنشاط البدني يساعدان في الحفاظ على وزن صحي، وكذلك: تقليل خطر بعض الأمراض مثل heart disease وdiabetes وstroke وبعض السرطانات وosteoporosis، وتقليل ضغط الدم المرتفع، وخفض الكوليسترول المرتفع، وتحسين الصحة العامة، وتحسين القدرة على مقاومة المرض، وعلى التعافي من المرض أو الإصابة، وزيادة مستوى الطاقة.", "a": "› Good nutrition and physical activity can help maintain a healthy weight.\n1. Reduce the risk of some diseases, including heart disease, diabetes, stroke, some cancers, and osteoporosis\n2. Reduce high blood pressure\n3. Lower high cholesterol\n4. Improve the well-being\n5. Improve the ability to fight off illness\n6. Improve your ability to recover from illness or injury\n7. Increase the energy level"},
+{"cat": "essay", "n": 4, "q": "Write a short note on the risk factors and health consequences of dehydration.", "opts": [], "c": 0, "exp": "الـ Dehydration يسبب خلل في كل أجهزة الجسم وقد يؤدي للوفاة. قلة البول تزيد السموم، وقلة العرق ترفع حرارة الجسم، وقلة حجم الدم تزيد التعب وتقلل الأكسجين والعناصر الغذائية.", "a": "• causes malfunction of all systems – death\n• Decrease urine – increase of toxins\n• Decrease sweating – increase body temperature\n• Decrease blood volume – increase of fatigue – decrease oxygen and nutrients"},
+{"cat": "essay", "n": 5, "q": "Explain in detail the foods that should be avoided during fever.", "opts": [], "c": 0, "exp": "هناك أطعمة متعددة يجب تجنبها أثناء الحمى: لا تأكل اللحوم الحمراء لأنها صعبة الهضم، وتجنب تمامًا الـ junk food والوجبات السريعة والمقليات، وابتعد عن الأطعمة الدهنية وعالية الكوليسترول، وتجنب الأطعمة الباردة مثل الآيس كريم، والمشروبات الغازية ممنوعة.", "a": "There are various foods to avoid when affected by fever.\n• Do not consume red meat, as it is difficult to digest.\n• Junk, fast and fried foods should be strictly avoided.\n• Should stay away from oily and high cholesterol foods.\n• Avoid cold foods like ice-creams.\n• Carbonated drinks are a no-no."},
+{"cat": "essay", "n": 6, "q": "Illustrate practical tips for reducing sodium intake in the diet.", "opts": [], "c": 0, "exp": "اشترِ خضار طازج أو مجمد سادة أو معلب بدون ملح مضاف، واستخدم الدواجن الطازجة واللحم قليل الدهن والسمك، واستخدم الأعشاب والتوابل والمتبلات الخالية من الملح على المائدة وأثناء الطبخ، واختر الأطعمة الجاهزة قليلة الملح، واشطف المعلبات لتقليل الـ sodium.", "a": "• Buy fresh, plain frozen or canned “no added salt” veggies.\n• Use fresh poultry, lean meat, and fish.\n• Use herbs, spices, and salt-free seasonings at the table and while cooking.\n• Choose convenience foods low in salt.\n• Rinse canned foods to reduce sodium"},
+{"cat": "essay", "n": 7, "q": "Compare and contrast vegetable and animal proteins in patients with endstage liver disease.", "opts": [], "c": 0, "exp": "البروتين النباتي يتحمله مرضى end-stage liver failure أفضل من الحيواني، وحسّن الحالة العقلية لمرضى Hepatic coma، وقد يقلل زمن العبور المعدي (gastric transit time). ويُنصح بنظام عالي الألياف للتخلص من الإمساك، بمقدار 30–40 جرام ألياف يوميًا.", "a": "• Vegetable proteins are better tolerated than animal proteins in patients with end-stage liver failure .\n• Vegetable protein improved the mental status of patients suffering from Hepatic coma .\n• Vegetable proteins may decrease gastric transit time.\n• High dietary fiber diet has been recommended in order to abolish constipation\n• A daily intake of fiber 30–40 g ."},
+{"cat": "essay", "n": 8, "q": "Determine the appropriate nutrition screening tools used to assess nutritional risk.", "opts": [], "c": 0, "exp": "أداة فحص التغذية يجب أن تكون: سريعة وبسيطة، وحساسة بما يكفي لتحديد المعرضين للخطر، ومناسبة للفئة التي يتم فحصها، وتعطي نفس النتائج مع فاحصين مختلفين، وقادرة على توجيه غير المتخصصين في التغذية لاتخاذ الإجراء المناسب، ويجب إجراؤها 24 ساعة بعد دخول المستشفى، وتكتمل في 5-15 دقيقة.", "a": "• Quick and simple.\n• Sensitive enough to identify individuals at risk.\n• Appropriate for client group being screened.\n• Reproducible when used by different observers.\n• Able to guide non dietetic staff into taking appropriate action for findings recorded.\n• Must be done 24 hours after admission.\n• Should be completed in 5-15 minutes"},
+{"cat": "essay", "n": 9, "q": "Examine the factors that contribute to the prevention of hypertension.", "opts": [], "c": 0, "exp": "اتبع نمط حياة صحي: نظام أكل صحي، والحفاظ على وزن صحي، والنشاط البدني، وتقليل الكحول، والإقلاع عن التدخين.", "a": "Adopt a healthy lifestyle by:\n• Following a healthy eating pattern.\n• Maintaining a healthy weight.\n• Being Physically Active.\n• Limiting Alcohol.\n• Quitting Smoking"},
+{"cat": "essay", "n": 10, "q": "Discuss the importance of Protein in human body ?", "opts": [], "c": 0, "exp": "البروتين جزء حيوي من كل خلية في الجسم (العضلات والعظام والدم والأعضاء)، ويقوم بالبناء، وإصلاح أنسجة الجسم والحفاظ عليها، وتنظيم عمليات الجسم عن طريق enzymes وhormones وantibodies.", "a": "• Vital part of every body cell – muscle, bone, blood, and organs.\n• Build\n• Repair and maintain body tissue\n• Regulate body processes – enzymes, hormones, and antibodies"},
+{"cat": "mcq", "n": 1, "q": "Macronutrients are :", "opts": ["vitamins and minerals", "protein and water", "carbohydrate , protein and fat", "lipids and protein"], "c": 2, "exp": "الـ Macronutrients هي carbohydrate وprotein وfat."},
+{"cat": "mcq", "n": 2, "q": "Glucose is the only food and energy source for :", "opts": ["the brain and nervous system", "bones and liver", "Muscle and kidney"], "c": 0, "exp": "الـ Glucose هو مصدر الطاقة الوحيد للمخ والجهاز العصبي."},
+{"cat": "mcq", "n": 3, "q": "Glycogen is stored in :", "opts": ["The brain", "Liver and muscle", "Kidney and bone.", "Heart"], "c": 1, "exp": "الـ Glycogen يتخزن في الكبد والعضلات."},
+{"cat": "mcq", "n": 4, "q": "Fat Soluble vitamins are :", "opts": ["Vitamin A-D-E-K", "Vitamin c+ vit B", "Vitamin C +vitamin D"], "c": 0, "exp": "الـ fat soluble vitamins هي A وD وE وK."},
+{"cat": "mcq", "n": 5, "q": "Rickets disease is a lack of", "opts": ["Vitamin D", "Vitamin C", "Vitamin B complex"], "c": 0, "exp": "مرض Rickets سببه نقص Vitamin D."},
+{"cat": "mcq", "n": 6, "q": "Recommendation from protein in the healthy diet are :", "opts": ["15 to 20% of the diet", "25 -26% of diet", "30% of diet", "50% of diet"], "c": 0, "exp": "الموصى به من البروتين 15 إلى 20% من النظام الغذائي."},
+{"cat": "mcq", "n": 7, "q": "Lipids contain", "opts": ["9 calories per gram.", "4 calories per gram.", "8 calories per gram.", "2 calories per gram."], "c": 0, "exp": "كل جرام من الـ Lipids يعطي 9 calories."},
+{"cat": "mcq", "n": 8, "q": "Pellagra disease is a lack of:", "opts": ["Vitamin D", "Vitamin C", "Niacin.", "Folic acid"], "c": 2, "exp": "مرض Pellagra سببه نقص Niacin."},
+{"cat": "mcq", "n": 9, "q": "Nutrition is assessed by :", "opts": ["Direct method only.", "Indirect method.", "Subjective Global Assessment.", "Direct and Indirect methods."], "c": 3, "exp": "تقييم التغذية يتم بالطرق Direct وIndirect."},
+{"cat": "mcq", "n": 10, "q": "BMI 33 kg/m2refer to", "opts": ["Healthy weight", "Obesity", "Under weight", "Over weight"], "c": 1, "exp": "BMI يساوي 33 يعني Obesity."},
+{"cat": "mcq", "n": 11, "q": "Types of carbohydrates are:", "opts": ["Essential and Non- essential", "Mono-saturated and poly saturated.", "Simple sugars ,Compound sugars and Complex carbohydrate .", "Caloric and non-caloric"], "c": 2, "exp": "أنواع الكربوهيدرات: Simple sugars وCompound sugars وComplex carbohydrate."},
+{"cat": "mcq", "n": 12, "q": "GO foods :", "opts": ["Called energy-giving foods", "Called bodybuilding foods", "Protective foods", "Vitamin k + vitamin c"], "c": 0, "exp": "أطعمة GO هي أطعمة الطاقة (energy-giving)."},
+{"cat": "mcq", "n": 13, "q": "Goiter Is A Reliable Sign Of :", "opts": ["Zinc Deficiency.", "Protein Deficiency", "Iodine Deficiency.", "Iron Deficiency"], "c": 2, "exp": "الـ Goiter علامة على Iodine Deficiency."},
+{"cat": "mcq", "n": 14, "q": "Maximum Waist Circumference For Adult Male :", "opts": ["> 50: > 60 cm", "> 94: > 102 cm", "> 120 : > 125 cm", "80: > 90 cm"], "c": 1, "exp": "حدود محيط الخصر للرجل البالغ حسب الإجابة: > 94: > 102 cm."},
+{"cat": "mcq", "n": 15, "q": "Keep Sodium (Salt) Daily Intake:", "opts": ["under 2400 mg", "4000 mg", "over 3000 mg", "over 4400 mg"], "c": 0, "exp": "يُفضل أن يكون الـ Sodium أقل من 2400 mg يوميًا."},
+{"cat": "mcq", "n": 16, "q": "Spare and Thin Hair Reflect :", "opts": ["Protein, Zinc, Biotin Deficiency", "Vitamin B2 and Niacin Deficiency", "Vitamin D Deficiency", "Iodine Deficiency."], "c": 0, "exp": "الشعر الخفيف المتساقط يعكس نقص Protein وZinc وBiotin."},
+{"cat": "mcq", "n": 17, "q": "water Soluble vitamins are ::", "opts": ["Vitamin C + vitamin B", "Vitamin C + vitamin D", "Vitamins A-D-E-K", "Vitamin K + vitamin C"], "c": 0, "exp": "الـ water soluble vitamins هي Vitamin C وvitamin B."},
+{"cat": "mcq", "n": 18, "q": "CHO recommendation in diet :", "opts": ["65% of Diet", "20% of Diet", "30% of Diet", "15% of Diet"], "c": 0, "exp": "الموصى به من الـ CHO هو 65% من النظام الغذائي."},
+{"cat": "mcq", "n": 19, "q": "The classes of nutrients are :", "opts": ["6 classes", "8 classes", "3 classes", "5 classes"], "c": 0, "exp": "العناصر الغذائية 6 أقسام."},
+{"cat": "mcq", "n": 20, "q": "Patient with liver cirrhosis should receive", "opts": ["35-40kcal/kg per day", "25-30kcal/kg per day", "15-20kcal/kg per day", "25-28 kcal/kg per day"], "c": 0, "exp": "مريض liver cirrhosis يحتاج 35-40 kcal/kg يوميًا."},
+{"cat": "mcq", "n": 21, "q": "Foods indicated during fever :", "opts": ["Energy increased by 50% - protein diet supplying 1.25-1.5g protein/kg", "Energy increased by 30% - protein diet supplying 2g protein/kg", "Energy decreased by 20% - protein diet supplying 1g protein/kg", "Energy decreased by 10% - protein diet supplying 0.5g protein/kg."], "c": 0, "exp": "في الحمى تزيد الطاقة 50% مع بروتين 1.25-1.5g/kg."},
+{"cat": "mcq", "n": 22, "q": "The BRAT diet stands for:", "opts": ["Banana, Rice, Applesauce, and Toast.", "Pasta , rice ,toast", "Apple, pasta and toast", "Toast, watermelon and water"], "c": 0, "exp": "BRAT اختصار Banana وRice وApplesauce وToast."},
+{"cat": "mcq", "n": 23, "q": "Fiber recommended intake is :", "opts": ["14g / 1000Kcals daily", "5 g / 500Kcals Daily", "10 g/ 2000 Kcals Daily", "20 g Daily"], "c": 0, "exp": "الموصى به من الـ Fiber هو 14g لكل 1000 Kcals يوميًا."},
+{"cat": "mcq", "n": 24, "q": "Triglycerides and cholesterol are:", "opts": ["Types of fats .", "Types of CHO", "Fibers", "Amino acids"], "c": 0, "exp": "الـ Triglycerides والـ cholesterol من أنواع الدهون."},
+{"cat": "mcq", "n": 25, "q": "The Food Pyramid suggests ------ of vegetables each day", "opts": ["3 to 5 servings", "6 to 11 servings", "10 to 16 servings", "2 to 5 servings"], "c": 0, "exp": "الهرم الغذائي يقترح 3 إلى 5 حصص خضار يوميًا."},
+{"cat": "mcq", "n": 26, "q": "\"Spoon-shaped\" nails (Koilonychia) are a clinical sign associated with which nutritional deficiency?", "opts": ["Vitamin A", "Vitamin C", "Iron", "Protein"], "c": 2, "exp": "الـ Koilonychia علامة على نقص Iron."},
+{"cat": "mcq", "n": 27, "q": "What is the normal Body Mass Index (BMI) range for an adult?", "opts": ["< 18.5", "18.5 - 24.9", "25.0 - 29.9", "30.0 - 34.9"], "c": 1, "exp": "المعدل الطبيعي للـ BMI من 18.5 إلى 24.9."},
+{"cat": "mcq", "n": 28, "q": "How many essential amino acids must the body receive through dietary intake?", "opts": ["9", "11", "15", "22"], "c": 3, "exp": "إجابة الـ PDF هي 22. ⚠️ ملاحظة: المعروف علميًا أن عدد essential amino acids هو 9، فراجع الدكتور."},
+{"cat": "mcq", "n": 29, "q": "The food category primarily responsible for repairing body tissues is :", "opts": ["Proteins", "Vitamins", "Fats", "Glucose"], "c": 0, "exp": "الـ Proteins هي المسؤولة أساسًا عن إصلاح الأنسجة."},
+{"cat": "mcq", "n": 30, "q": "Which is considered an incomplete protein source?", "opts": ["Eggs", "Legumes", "Milk", "Fish"], "c": 1, "exp": "الـ Legumes (البقوليات) مصدر incomplete protein."},
+{"cat": "tf", "n": 1, "q": "In fever protein diet supplying 1.25-1.5g protein/kg", "opts": ["True", "False"], "c": 0, "exp": "الموصى به في الحمى 1.25-1.5g protein/kg."},
+{"cat": "tf", "n": 2, "q": "Junk, fast and fried foods should be strictly avoided in Fever", "opts": ["True", "False"], "c": 0, "exp": "يجب تجنب الـ junk food والمقليات تمامًا في الحمى."},
+{"cat": "tf", "n": 3, "q": "Do not consume red meat, as it is difficult to digest in fever patients", "opts": ["True", "False"], "c": 0, "exp": "اللحوم الحمراء صعبة الهضم على مريض الحمى."},
+{"cat": "tf", "n": 4, "q": "Soft texture foods are desirable to promote appetite in fever patients", "opts": ["True", "False"], "c": 0, "exp": "الأطعمة اللينة تساعد على فتح شهية مريض الحمى."},
+{"cat": "tf", "n": 5, "q": "In diarrhea cases increase foods high in salt and potassium .", "opts": ["True", "False"], "c": 0, "exp": "في الإسهال تزيد أطعمة الـ salt والـ potassium."},
+{"cat": "tf", "n": 6, "q": "BRAT diet stands for: Banana, Rice, Applesauce, and Toast.", "opts": ["True", "False"], "c": 0, "exp": "BRAT اختصار Banana وRice وApplesauce وToast."},
+{"cat": "tf", "n": 7, "q": "Good nutrition can help reduce the risk of heart disease, diabetes, stroke, some cancers.", "opts": ["True", "False"], "c": 0, "exp": "التغذية الجيدة تقلل خطر heart disease وdiabetes وstroke وبعض السرطانات."},
+{"cat": "tf", "n": 8, "q": "Increase foods high in salt and potassium in diarrhea cases", "opts": ["True", "False"], "c": 0, "exp": "في الإسهال تزيد أطعمة الـ salt والـ potassium."},
+{"cat": "tf", "n": 9, "q": "Increase foods high in insoluble fiber in diarrhea cases", "opts": ["True", "False"], "c": 1, "exp": "العبارة خطأ: لا تُزاد أطعمة الـ insoluble fiber في الإسهال."},
+{"cat": "tf", "n": 10, "q": "Probiotics are found naturally in oils", "opts": ["True", "False"], "c": 1, "exp": "العبارة خطأ: الـ Probiotics لا توجد طبيعيًا في الزيوت."},
+{"cat": "tf", "n": 11, "q": "Lower amount of salt and sodium in hypertension patients", "opts": ["True", "False"], "c": 0, "exp": "مريض hypertension يقلل الملح والـ sodium."},
+{"cat": "tf", "n": 12, "q": "In chronic liver patients Lipids could provide 20%–40% of caloric needs.", "opts": ["True", "False"], "c": 0, "exp": "الـ Lipids ممكن تغطي 20%–40% من السعرات لمرضى الكبد المزمن."},
+{"cat": "tf", "n": 13, "q": "protein requirements are decreased in cirrhotic patients", "opts": ["True", "False"], "c": 1, "exp": "العبارة خطأ: احتياج البروتين لا يقل في مرضى cirrhosis."},
+{"cat": "tf", "n": 14, "q": "Sugar may good in patients with diarrhea .", "opts": ["True", "False"], "c": 1, "exp": "العبارة خطأ: السكر لا يُعتبر مفيدًا لمريض الإسهال."},
+{"cat": "tf", "n": 15, "q": "Probiotics are live microbiological dietary supplements", "opts": ["True", "False"], "c": 0, "exp": "الـ Probiotics مكملات غذائية من كائنات دقيقة حية."},
+{"cat": "tf", "n": 16, "q": "In fever keep diet light and healthy.", "opts": ["True", "False"], "c": 0, "exp": "في الحمى يكون الأكل خفيفًا وصحيًا."},
+{"cat": "tf", "n": 17, "q": "Don’t Limit sodium intake by eating in ascites patients .", "opts": ["True", "False"], "c": 1, "exp": "العبارة خطأ: مريض ascites يجب أن يقلل الـ sodium."},
+{"cat": "tf", "n": 18, "q": "Soft diet is recommended and getting enough fluid in patient with esophageal varices .", "opts": ["True", "False"], "c": 0, "exp": "مريض esophageal varices يُنصح بأكل لين وسوائل كافية."},
+{"cat": "match", "n": 1, "q": "GLOW” foods", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 3, "exp": "أطعمة GLOW غنية بالـ minerals والـ vitamins."},
+{"cat": "match", "n": 2, "q": "Termic effect of food", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 0, "exp": "هو الطاقة اللازمة لهضم وامتصاص الطعام."},
+{"cat": "match", "n": 3, "q": "Nutrition", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 1, "exp": "هي هضم وامتصاص الطعام واستخدامه في النمو وتعويض الخلايا."},
+{"cat": "match", "n": 4, "q": "GO” foods", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 2, "exp": "أطعمة GO غنية بالـ carbohydrates والدهون."},
+{"cat": "match", "n": 5, "q": "Diet", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 4, "exp": "هو الأكل والمشروبات المعتادة."},
+{"cat": "match", "n": 6, "q": "Food", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 6, "exp": "أي مادة سائلة أو صلبة تغذي الجسم."},
+{"cat": "match", "n": 7, "q": "GROW foods", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 5, "exp": "أطعمة GROW غنية بالـ protein وتعزز النمو."},
+{"cat": "match", "n": 8, "q": "Nutrients", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 8, "exp": "مواد مغذية تمد الجسم بالطاقة وتدعم النمو."},
+{"cat": "match", "n": 9, "q": "Classes of nutrients", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 7, "exp": "هي الأقسام الستة للعناصر الغذائية."},
+{"cat": "match", "n": 10, "q": "Basal metabolism", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 9, "exp": "أقل طاقة للوظائف الحيوية وقت الراحة."},
+{"cat": "match", "n": 11, "q": "Nutrient density", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 13, "exp": "حسب جدول الـ PDF. ⚠️ ملاحظة: التعريف العلمي لـ Nutrient density هو K (العناصر الغذائية لكل سعر)."},
+{"cat": "match", "n": 12, "q": "Prebiotics", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 14, "exp": "الـ Prebiotics تحفز نمو البكتيريا النافعة."},
+{"cat": "match", "n": 13, "q": "Kilocalorie", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 10, "exp": "حسب جدول الـ PDF. ⚠️ ملاحظة: التعريف العلمي لـ Kilocalorie هو N (وحدة قياس الطاقة)."},
+{"cat": "match", "n": 14, "q": "Synbiotics", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 11, "exp": "الـ Synbiotics خليط من pro وprebiotics."},
+{"cat": "match", "n": 15, "q": "Probiotics", "opts": ["The energy needed to digest and absorb food.", "The process of digestion and absorption of foods and the body’s use of it for growth and replacement of cells.", "Foods rich in carbohydrates and fats .", "Foods rich in minerals and vitamins . They are essential for promoting body immunity and regulatory functions.", "The food and beverages you normally eat and drink.", "Foods rich in protein .These foods help to maintain life and promote growth.", "anything liquid, semi-solid or solid which contains nutrients and energy and when taken or eaten nourishes the body", "Carbohydrates, fats, protein, vitamins, minerals, and water.", "The nourishing substances in food that provide energy and promote the growth and maintenance of the body", "The minimum energy needed by the body for vital functions when at rest and awake.", "is a measure of the nutrients provided per calories of a food", "combination of pro- and prebiotics.", "live microbiological dietary supplements with beneficial effects on the host beyond their nutritional properties", "A measure of the energy in food, specifically the energy yielding nutrients", "stimulate the growth and activity of beneficial bacteria within the intestinal flora"], "c": 12, "exp": "مكملات من كائنات دقيقة حية مفيدة."}
+];
+const NAMES={essay:"مقالي",mcq:"MCQ",tf:"صح وغلط",match:"توصيل"},KEY="nutritionQuiz_v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let cat="all",S=null,timer=null,rev="all";
+const pool=()=>ALL.map((q,i)=>i).filter(i=>cat==="all"||ALL[i].cat===cat);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cats=()=>[...new Set(S.order.map(i=>ALL[i].cat))];
+const ok=i=>ALL[i].cat==="essay"?S.ans[i]===1:S.ans[i]===ALL[i].c;
+const done=i=>S.ans[i]!==undefined;
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function clearSave(){try{localStorage.removeItem(KEY)}catch(e){}}
+function filters(){
+ $("catGroup").innerHTML=["all",...Object.keys(NAMES)].map(c=>`<button class="filter-btn${c===cat?" active":""}" onclick="cat='${c}';filters()">${c==="all"?"الكل":NAMES[c]} (${c==="all"?ALL.length:ALL.filter(q=>q.cat===c).length})</button>`).join("");
+ $("qCount").textContent=pool().length;
+}
+function startQuiz(ids){
+ let list=ids||pool();
+ if($("shQ").checked)list=Object.keys(NAMES).flatMap(c=>shuffle(list.filter(i=>ALL[i].cat===c)));
+ const opts={};
+ list.forEach(i=>{const q=ALL[i],o=q.opts.map((_,k)=>k);opts[i]=$("shO").checked&&q.cat!=="tf"?shuffle(o):o});
+ S={order:list,opts,ans:{},time:0,finished:false};save();open_();
+}
+function open_(){
+ $("startScreen").style.display="none";$("quizWrapper").style.display="block";$("stickyBar").style.display="block";
+ $("resultsBox").style.display="none";$("submitWrap").style.display="block";$("unPanel").style.display="none";
+ let h="",last="";
+ S.order.forEach(i=>{const q=ALL[i];
+  if(q.cat!==last){last=q.cat;h+=`<div class="sec-hdr" id="sec-${last}"><div class="line r"></div><span class="lbl">${NAMES[last]}</span><div class="line"></div></div>`}
+  h+=`<div class="q-card" id="q${i}"></div>`});
+ $("cardsContainer").innerHTML=h;S.order.forEach(card);
+ $("tabsRow").innerHTML=cats().map(c=>`<button class="stab" id="tab-${c}" onclick="$('sec-${c}').scrollIntoView({behavior:'smooth'})"></button>`).join("");
+ update();clearInterval(timer);
+ timer=setInterval(()=>{if(!S.finished){S.time++;$("sT").textContent="⏱ "+fmt(S.time);save()}},1000);
+ document.documentElement.style.setProperty("--sh",$("stickyBar").offsetHeight+"px");
+ $("quizWrapper").style.paddingTop=$("stickyBar").offsetHeight+"px";scrollTo(0,0);
+}
+function card(i){
+ const q=ALL[i],el=$("q"+i);
+ let h=`<div class="q-header"><div class="q-num">${q.n}</div><span class="cat-tag">${NAMES[q.cat]}</span></div><div class="q-text">${esc(q.q)}</div>`;
+ const btn=(k,letter,text,cls,dis)=>`<button class="opt ${cls}" data-letter="${letter}" ${dis?"disabled":""} onclick="answer(${i},${k})"><span class="otxt">${esc(text)}</span></button>`;
+ if(q.cat==="essay"){
+  if(done(i)||S["show"+i])h+=`<div class="q-fig"><b>Model answer</b>${esc(q.a)}</div><div class="q-feedback correct" style="display:block;margin:0 0 12px">${esc(q.exp)}</div><div class="opts">${btn(1,"✓","عرفت أجاوب",done(i)&&S.ans[i]===1?"correct":"",done(i))}${btn(0,"✗","معرفتش أجاوب",S.ans[i]===0?"wrong":"",done(i))}</div>`;
+  else h+=`<button class="btn-home" onclick="S['show${i}']=true;save();card(${i})">👁 إظهار الإجابة</button>`;
+ }else{
+  h+=`<div class="opts">${S.opts[i].map((k,p)=>btn(k,String.fromCharCode(65+p),q.opts[k],!done(i)?"":k===q.c?"correct":k===S.ans[i]?"wrong":"",done(i))).join("")}</div>`;
+  if(done(i))h+=`<div class="q-feedback ${ok(i)?"correct":"wrong"}" style="display:block">${ok(i)?"✅ إجابة صحيحة":"❌ إجابة خاطئة"}<br>${esc(q.exp)}</div>`;
+ }
+ el.innerHTML=h;el.className="q-card"+(done(i)?ok(i)?" answered-correct":" answered-wrong":"");
+}
+function answer(i,k){if(done(i))return;S.ans[i]=k;save();card(i);update();if($("unPanel").style.display!=="none")unanswered()}
+function stats(){const t=S.order.length,a=S.order.filter(done).length,c=S.order.filter(ok).length;return{t,a,c,w:a-c,left:t-a}}
+function update(){
+ const s=stats();
+ $("sNum").textContent=s.a+"/"+s.t;$("sC").textContent="✅ "+s.c;$("sW").textContent="❌ "+s.w;
+ $("sP").textContent="📊 "+(s.a?Math.round(s.c*100/s.a):0)+"%";$("sT").textContent="⏱ "+fmt(S.time);
+ $("sFill").style.width=s.a*100/s.t+"%";
+ cats().forEach(c=>{const l=S.order.filter(i=>ALL[i].cat===c),d=l.filter(done).length;$("tab-"+c).textContent=`${NAMES[c]} ${d}/${l.length}`;$("tab-"+c).className="stab"+(d===l.length?" active":d?" warn":"")});
+ $("submitBtn").classList.toggle("locked",s.left>0);
+}
+function jump(i){$("mapOv").style.display="none";$("q"+i).scrollIntoView({behavior:"smooth"})}
+function unanswered(){
+ const p=$("unPanel"),l=S.order.filter(i=>!done(i));
+ if(!l.length){p.style.display="none";return}
+ p.style.display="block";
+ p.innerHTML=`<div class="un-title">لسه فاضل ${l.length} سؤال</div>`+cats().map(c=>{const x=l.filter(i=>ALL[i].cat===c);return x.length?`<div class="un-grp">${NAMES[c]}</div><div class="un-chips">${x.map(i=>`<button class="un-chip" onclick="jump(${i})">${ALL[i].n}</button>`).join("")}</div>`:""}).join("");
+}
+function openMap(){
+ $("mapSheet").innerHTML=`<div class="mhead"><b>خريطة الأسئلة</b><button class="hbtn" onclick="$('mapOv').style.display='none'">✕</button></div><div class="mleg"><span>🟩 صح</span><span>🟥 غلط</span><span>⬜ لسه</span></div>`+cats().map(c=>`<div class="mgrp">${NAMES[c]}</div><div class="mgrid">${S.order.filter(i=>ALL[i].cat===c).map(i=>`<button class="mcell ${done(i)?ok(i)?"ok":"no":""}" onclick="${S.finished?"$('mapOv').style.display='none'":`jump(${i})`}">${ALL[i].n}</button>`).join("")}</div>`).join("");
+ $("mapOv").style.display="flex";
+}
+$("mapOv").onclick=e=>{if(e.target.id==="mapOv")$("mapOv").style.display="none"};
+function showResults(){
+ const s=stats();
+ if(s.left){unanswered();const p=$("unPanel");p.classList.remove("flash");void p.offsetWidth;p.classList.add("flash");p.scrollIntoView({behavior:"smooth",block:"center"});return}
+ S.finished=true;clearSave();rev="all";
+ const pc=Math.round(s.c*100/s.t),C=2*Math.PI*68;
+ $("cardsContainer").innerHTML="";$("submitWrap").style.display="none";$("stickyBar").style.display="none";$("quizWrapper").style.paddingTop="0";
+ $("resultsBox").style.display="block";
+ $("resultsBox").innerHTML=`<h2>النتيجة</h2><div class="score-ring"><svg width="160" height="160"><defs><linearGradient id="rg"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="ring-bg" cx="80" cy="80" r="68"/><circle class="ring-fg" id="ring" cx="80" cy="80" r="68" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div class="score-center"><span class="big">${pc}%</span><span class="small">${s.c} / ${s.t}</span></div></div>
+<p class="result-msg">${pc>=85?"ممتاز! 🌟":pc>=65?"كويس جدًا 👏":pc>=50?"محتاج مراجعة بسيطة 📚":"راجع وحاول تاني 💪"}</p>
+<div class="stats-grid">${[["c",s.c,"صح"],["w",s.w,"غلط"],["p",pc+"%","النسبة"],["t",fmt(S.time),"الوقت"]].map(x=>`<div class="stat-card ${x[0]}"><div class="num">${x[1]}</div><div class="lbl">${x[2]}</div></div>`).join("")}</div>
+<button class="btn-re" onclick="startQuiz(pool())">🔄 إعادة الاختبار</button>${s.w?`<button class="btn-wrong" onclick="startQuiz(S.order.filter(i=>!ok(i)))">❌ إعادة الأسئلة الغلط (${s.w})</button>`:""}<button class="btn-home" onclick="goHome()">🏠 الرئيسية</button>
+<div class="review-section"><h3>مراجعة الإجابات</h3><div class="rev-filters" id="revF"></div><div id="revList"></div></div>`;
+ setTimeout(()=>$("ring").style.strokeDashoffset=C*(1-pc/100),100);review();scrollTo(0,0);
+}
+function review(){
+ $("revF").innerHTML=[["all","الكل"],["wrong","الغلط"],["right","الصح"]].map(x=>`<button class="rf${rev===x[0]?" active":""}" onclick="rev='${x[0]}';review()">${x[1]}</button>`).join("");
+ const l=S.order.filter(i=>rev==="all"||(rev==="right")===ok(i));
+ $("revList").innerHTML=l.map(i=>{const q=ALL[i];return `<div class="rev-item ${ok(i)?"right":"wrong"}"><div class="rt">${NAMES[q.cat]} ${q.n}. ${esc(q.q)}</div>`+(q.cat==="essay"?`<div class="right-ans">${esc(q.a)}</div>`:(ok(i)?"":`<div class="yours">إجابتك: ${esc(q.opts[S.ans[i]])}</div>`)+`<div class="right-ans">✔ ${esc(q.opts[q.c])}</div>`)+`<div class="exp">${esc(q.exp)}</div></div>`}).join("")||'<div class="rev-empty">مفيش أسئلة هنا</div>';
+}
+function goHome(){
+ clearInterval(timer);$("quizWrapper").style.display="none";$("stickyBar").style.display="none";$("startScreen").style.display="block";resume();filters();scrollTo(0,0);
+}
+function resume(){
+ let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ $("resumeBox").innerHTML=d&&!d.finished?`<div class="resume-box"><span>عندك اختبار لم يكتمل (${Object.keys(d.ans).length}/${d.order.length})</span><span><button class="go" id="goBtn">كمّل</button><button class="no" id="noBtn">امسح</button></span></div>`:"";
+ if($("goBtn")){$("goBtn").onclick=()=>{S=d;open_()};$("noBtn").onclick=()=>{clearSave();resume()}}
+}
+filters();resume();
+</script></body></html>
